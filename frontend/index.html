@@ -1,0 +1,1394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Trust Trail | Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <div>
+                <h2>Country Trust</h2>
+                <span>TRAIL MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-page="members">
+                <span>♙</span> Members
+            </a>
+
+            <a href="#" class="nav-link" data-page="trails">
+                <span>⌁</span> Trails
+            </a>
+
+            <a href="#" class="nav-link" data-page="activities">
+                <span>◷</span> Activities
+            </a>
+
+            <a href="#" class="nav-link" data-page="subscriptions">
+                <span>◇</span> Subscriptions
+            </a>
+
+            <a href="#" class="nav-link" data-page="recommendations">
+                <span>✧</span> Recommendations &amp; Reviews
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-label">SYSTEM</div>
+
+            <div class="admin-profile">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <span class="breadcrumb">
+                    Country Trust Trail / Admin
+                </span>
+
+                <h3 id="page-heading">Dashboard Overview</h3>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="status-indicator">
+                    <span class="status-dot"></span>
+                    System Online
+                </span>
+
+                <div class="top-avatar">AD</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             DASHBOARD PAGE
+        ====================================== -->
+
+        <section id="dashboard-page" class="page-section">
+
+            <div class="welcome-banner">
+
+                <div class="banner-content">
+
+                    <span class="banner-tag">
+                        YOUR OUTDOOR COMMUNITY
+                    </span>
+
+                    <h1>
+                        Explore More.<br>
+                        Go Further.
+                    </h1>
+
+                    <p>
+                        Manage your hiking community,
+                        discover beautiful trails and
+                        inspire outdoor adventures.
+                    </p>
+
+                    <button class="banner-button"
+                            data-page-link="members">
+                        Manage Members →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">AT A GLANCE</span>
+
+                    <h2>Community Overview</h2>
+
+                    <p>
+                        Here's what's happening in your platform.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Members</span>
+                        <div class="stat-icon green">♙</div>
+                    </div>
+
+                    <h2 id="total-members">--</h2>
+
+                    <small>Registered community members</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Available Trails</span>
+                        <div class="stat-icon sage">⌁</div>
+                    </div>
+
+                    <h2 id="total-trails">--</h2>
+
+                    <small>Discoverable hiking routes</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Activities</span>
+                        <div class="stat-icon gold">◷</div>
+                    </div>
+
+                    <h2 id="total-activities">--</h2>
+
+                    <small>Recorded outdoor activities</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Subscriptions</span>
+                        <div class="stat-icon blue">◇</div>
+                    </div>
+
+                    <h2 id="total-subscriptions">--</h2>
+
+                    <small>Available subscription plans</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <div class="dashboard-grid">
+
+                <div class="content-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <span class="eyebrow">COMMUNITY</span>
+                            <h3>Recent Members</h3>
+                        </div>
+
+                        <button class="text-button"
+                                data-page-link="members">
+                            View all →
+                        </button>
+
+                    </div>
+
+                    <div id="recent-members">
+                        <p class="loading-text">
+                            Loading member information...
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card adventure-card">
+
+                    <span class="eyebrow">OUR MISSION</span>
+
+                    <h3>
+                        Adventure starts<br>
+                        with a single step.
+                    </h3>
+
+                    <p>
+                        Connecting people with nature,
+                        one trail at a time.
+                    </p>
+
+                    <div class="adventure-decoration">✦</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             MEMBERS PAGE
+        ====================================== -->
+
+        <section id="members-page" class="page-section hidden">
+
+            <div class="section-heading members-heading">
+
+                <div>
+                    <span class="eyebrow">COMMUNITY MANAGEMENT</span>
+
+                    <h2>Member Directory</h2>
+
+                    <p>
+                        View and manage registered members.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="add-member-btn">
+                    + Add New Member
+                </button>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <div class="table-toolbar">
+
+                    <input
+                        type="search"
+                        id="member-search"
+                        placeholder="Search by name, username or email..."
+                    >
+
+                    <span id="member-count">
+                        Loading members...
+                    </span>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>MEMBER</th>
+                                <th>USERNAME</th>
+                                <th>EMAIL</th>
+                                <th>REGION</th>
+                                <th>ROLE</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="members-table-body">
+                            <tr>
+                                <td colspan="6">
+                                    Loading members...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             TRAILS PAGE
+        ====================================== -->
+
+        <section id="trails-page" class="page-section hidden">
+
+
+            <!-- TRAIL PAGE HEADING -->
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">
+                        EXPLORE THE OUTDOORS
+                    </span>
+
+                    <h2>Trail Management</h2>
+
+                    <p>
+                        Browse and monitor all hiking routes
+                        registered in Country Trust Trail.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- PREMIUM TRAIL HERO BANNER -->
+            <div class="trails-hero-card">
+
+                <div class="trails-hero-overlay"></div>
+
+                <div class="trails-hero-content">
+
+                    <span class="hero-eyebrow">
+                        DISCOVER YOUR NEXT ADVENTURE
+                    </span>
+
+                    <h2>
+                        Every trail has a story.
+                        <br>
+                        Find yours.
+                    </h2>
+
+                    <p>
+                        Discover beautiful hiking destinations,
+                        explore different difficulty levels and
+                        plan your next outdoor adventure with
+                        Country Trust Trail.
+                    </p>
+
+                    <div class="trails-hero-tags">
+
+                        <span class="hero-tag">
+                            <span>✦</span>
+                            Scenic Destinations
+                        </span>
+
+                        <span class="hero-tag">
+                            <span>✓</span>
+                            All Difficulty Levels
+                        </span>
+
+                        <span class="hero-tag">
+                            <span>⌁</span>
+                            Trail Explorer
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="trails-hero-decoration"
+                     aria-hidden="true">
+                    <span class="hero-decoration-icon">✦</span>
+                </div>
+
+            </div>
+
+
+            <!-- TRAIL STATISTICS -->
+            <div class="stats-grid trail-stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Trails</span>
+                        <div class="stat-icon green">⌁</div>
+                    </div>
+
+                    <h2 id="trail-total">--</h2>
+
+                    <small>Routes in the database</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Easy Routes</span>
+                        <div class="stat-icon sage">✓</div>
+                    </div>
+
+                    <h2 id="trail-easy">--</h2>
+
+                    <small>Suitable for a lighter walk</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Moderate Routes</span>
+                        <div class="stat-icon gold">◷</div>
+                    </div>
+
+                    <h2 id="trail-moderate">--</h2>
+
+                    <small>For regular explorers</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Hard Routes</span>
+                        <div class="stat-icon blue">▲</div>
+                    </div>
+
+                    <h2 id="trail-hard">--</h2>
+
+                    <small>For experienced hikers</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRAIL DIRECTORY -->
+            <div class="content-card trail-directory">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            ROUTE DIRECTORY
+                        </span>
+
+                        <h3>Available Hiking Trails</h3>
+
+                        <p>
+                            Search the database and filter
+                            routes by difficulty.
+                        </p>
+                    </div>
+
+                    <span class="trail-live-label">
+                        <span class="status-dot"></span>
+                        Database connected
+                    </span>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTER -->
+                <div class="trail-toolbar">
+
+                    <label class="trail-search-wrap"
+                           for="trail-search">
+
+                        <span aria-hidden="true">⌕</span>
+
+                        <input
+                            type="search"
+                            id="trail-search"
+                            placeholder="Search trail name or location..."
+                            autocomplete="off"
+                        >
+
+                    </label>
+
+
+                    <label class="trail-filter-wrap"
+                           for="trail-difficulty-filter">
+
+                        <span>Difficulty</span>
+
+                        <select id="trail-difficulty-filter">
+
+                            <option value="all">All levels</option>
+                            <option value="easy">Easy</option>
+                            <option value="moderate">Moderate</option>
+                            <option value="hard">Hard</option>
+
+                        </select>
+
+                    </label>
+
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="refresh-trails-btn">
+
+                        ↻ Refresh
+
+                    </button>
+
+                </div>
+
+
+                <div class="trail-results-line">
+
+                    <span id="trail-count">
+                        Loading trails...
+                    </span>
+
+                    <span>
+                        Sorted by latest trail ID
+                    </span>
+
+                </div>
+
+
+                <!-- TRAIL CARDS -->
+                <div
+                    id="trails-grid"
+                    class="trail-card-grid"
+                    aria-live="polite">
+
+                    <div class="trail-loading-card">
+
+                        <div class="trail-loading-icon">⌁</div>
+
+                        <strong>Loading hiking trails</strong>
+
+                        <p>
+                            Please wait while trail information
+                            is retrieved from the database.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div id="trails-empty-state"
+                     class="trail-empty-state hidden">
+
+                    <div class="trail-empty-icon">⌕</div>
+
+                    <h3>No trails found</h3>
+
+                    <p>
+                        Try changing your search term
+                        or difficulty filter.
+                    </p>
+
+                </div>
+
+
+                <p
+                    id="trails-error"
+                    class="trail-error-message hidden"
+                    role="alert">
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             ACTIVITIES PAGE
+        ====================================== -->
+
+        <section id="activities-page"
+                 class="page-section hidden">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">MOVEMENT</span>
+
+                    <h2>Activity Records</h2>
+
+                    <p>
+                        Monitor community outdoor activities.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <p class="loading-text">
+                    Activity module will be connected next.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             SUBSCRIPTIONS AND PAYMENTS PAGE
+        ====================================== -->
+
+        <section id="subscriptions-page"
+                 class="page-section hidden">
+
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">
+                        MEMBERSHIP MANAGEMENT
+                    </span>
+
+                    <h2>Subscriptions &amp; Payments</h2>
+
+                    <p>
+                        Manage subscription plans and monitor
+                        member payments.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">
+                        MEMBERSHIP OPTIONS
+                    </span>
+
+                    <h2>Available Plans</h2>
+                </div>
+
+            </div>
+
+
+            <div id="subscription-plans" class="plans-grid">
+
+                <div class="content-card">
+
+                    <p class="loading-text">
+                        Loading subscription plans...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-heading payment-heading">
+
+                <div>
+                    <span class="eyebrow">
+                        FINANCIAL OVERVIEW
+                    </span>
+
+                    <h2>Payment Overview</h2>
+
+                    <p>
+                        Monitor member payment transactions.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT STATISTICS -->
+            <div class="stats-grid payment-stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Payments</span>
+                        <div class="stat-icon green">▤</div>
+                    </div>
+
+                    <h2 id="payment-total">--</h2>
+
+                    <small>Recorded transactions</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <div class="stat-icon sage">✓</div>
+                    </div>
+
+                    <h2 id="payment-completed">--</h2>
+
+                    <small>Successful transactions</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Pending</span>
+                        <div class="stat-icon gold">◷</div>
+                    </div>
+
+                    <h2 id="payment-pending">--</h2>
+
+                    <small>Awaiting confirmation</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Failed</span>
+                        <div class="stat-icon blue">!</div>
+                    </div>
+
+                    <h2 id="payment-failed">--</h2>
+
+                    <small>Unsuccessful transactions</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT RECORDS -->
+            <div class="content-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            TRANSACTION HISTORY
+                        </span>
+
+                        <h3>Payment Records</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="table-toolbar">
+
+                    <input
+                        type="search"
+                        id="payment-search"
+                        placeholder="Search member, plan or payment status..."
+                    >
+
+                    <span id="payment-count">
+                        Loading payments...
+                    </span>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>PAYMENT ID</th>
+                                <th>MEMBER</th>
+                                <th>PLAN</th>
+                                <th>AMOUNT</th>
+                                <th>PAYMENT DATE</th>
+                                <th>STATUS</th>
+                                <th>RENEWAL DATE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="payments-table-body">
+
+                            <tr>
+                                <td colspan="7">
+                                    Loading payment records...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             COMBINED RECOMMENDATIONS & REVIEWS PAGE
+        ====================================== -->
+
+        <section id="recommendations-page"
+                 class="page-section hidden">
+
+
+            <!-- PAGE HEADING -->
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">
+                        PERSONALISED DISCOVERY & COMMUNITY FEEDBACK
+                    </span>
+
+                    <h2>Recommendations &amp; Reviews</h2>
+
+                    <p>
+                        Discover personalised hiking suggestions
+                        and explore feedback shared by the
+                        Country Trust Trail community.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- PREMIUM HERO BANNER -->
+            <div class="recommendation-hero">
+
+                <div class="recommendation-hero-overlay"></div>
+
+                <div class="recommendation-hero-content">
+
+                    <span class="recommendation-eyebrow">
+                        DISCOVER • EXPLORE • SHARE
+                    </span>
+
+                    <h2>
+                        Find your next trail.<br>
+                        Hear every story.
+                    </h2>
+
+                    <p>
+                        Explore trail recommendations matched
+                        to members and read real experiences
+                        from fellow outdoor explorers.
+                    </p>
+
+                    <div class="recommendation-hero-tags">
+
+                        <span class="recommendation-hero-tag">
+                            ✦ Personalised trail matches
+                        </span>
+
+                        <span class="recommendation-hero-tag">
+                            ☆ Community reviews
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="recommendation-hero-decoration"
+                     aria-hidden="true">
+                    ✦
+                </div>
+
+            </div>
+
+
+            <!-- OVERVIEW STATISTICS -->
+            <div class="stats-grid recommendation-stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Recommendations</span>
+                        <div class="stat-icon green">✧</div>
+                    </div>
+
+                    <h2 id="recommendation-total">--</h2>
+
+                    <small>Saved trail recommendations</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Average Match Score</span>
+                        <div class="stat-icon gold">%</div>
+                    </div>
+
+                    <h2 id="recommendation-average">--</h2>
+
+                    <small>Average recommendation suitability</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Total Reviews</span>
+                        <div class="stat-icon sage">☆</div>
+                    </div>
+
+                    <h2 id="review-total">--</h2>
+
+                    <small>Member-submitted reviews</small>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <span>Average Rating</span>
+                        <div class="stat-icon blue">★</div>
+                    </div>
+
+                    <h2 id="review-average">--</h2>
+
+                    <small>Community trail rating</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 RECOMMENDATIONS DIRECTORY
+            ================================== -->
+
+            <div class="content-card recommendation-directory">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            PERSONALISED TRAIL MATCHES
+                        </span>
+
+                        <h3>Recommended For Members</h3>
+
+                        <p>
+                            Review suggested trails, match scores
+                            and the reasons behind each recommendation.
+                        </p>
+                    </div>
+
+                    <span class="trail-live-label">
+                        <span class="status-dot"></span>
+                        Recommendation records
+                    </span>
+
+                </div>
+
+
+                <!-- RECOMMENDATION SEARCH AND FILTER -->
+                <div class="recommendation-toolbar">
+
+                    <label class="recommendation-search-wrap"
+                           for="recommendation-search">
+
+                        <span aria-hidden="true">⌕</span>
+
+                        <input
+                            type="search"
+                            id="recommendation-search"
+                            placeholder="Search member, trail or location..."
+                            autocomplete="off"
+                        >
+
+                    </label>
+
+
+                    <label class="recommendation-filter-wrap"
+                           for="recommendation-score-filter">
+
+                        <span>Match score</span>
+
+                        <select id="recommendation-score-filter">
+
+                            <option value="all">All scores</option>
+
+                            <option value="excellent">
+                                Excellent (90–100%)
+                            </option>
+
+                            <option value="good">
+                                Good (75–89%)
+                            </option>
+
+                            <option value="fair">
+                                Below 75%
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="refresh-recommendations-btn">
+
+                        ↻ Refresh
+
+                    </button>
+
+                </div>
+
+
+                <div class="recommendation-results-line">
+
+                    <span id="recommendation-count">
+                        Loading recommendations...
+                    </span>
+
+                </div>
+
+
+                <!-- RECOMMENDATION CARDS -->
+                <div
+                    id="recommendations-grid"
+                    class="recommendation-grid"
+                    aria-live="polite">
+
+                    <div class="trail-loading-card">
+
+                        <div class="trail-loading-icon">✧</div>
+
+                        <strong>Loading recommendations</strong>
+
+                        <p>
+                            Retrieving saved trail recommendations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMPTY STATE -->
+                <div
+                    id="recommendation-empty"
+                    class="trail-empty-state hidden">
+
+                    <div class="trail-empty-icon">✧</div>
+
+                    <h3>No recommendations found</h3>
+
+                    <p>
+                        Try changing your search term
+                        or match-score filter.
+                    </p>
+
+                </div>
+
+
+                <!-- ERROR MESSAGE -->
+                <p
+                    id="recommendation-error"
+                    class="trail-error-message hidden"
+                    role="alert">
+                </p>
+
+            </div>
+
+
+            <!-- ==================================
+                 MEMBER REVIEWS DIRECTORY
+            ================================== -->
+
+            <div class="content-card reviews-directory">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            COMMUNITY FEEDBACK
+                        </span>
+
+                        <h3>What Members Are Saying</h3>
+
+                        <p>
+                            Read members' experiences and ratings
+                            for the hiking trails they have explored.
+                        </p>
+                    </div>
+
+                    <span class="trail-live-label">
+                        <span class="status-dot"></span>
+                        Review records
+                    </span>
+
+                </div>
+
+
+                <!-- REVIEW SEARCH AND FILTER -->
+                <div class="review-toolbar">
+
+                    <label class="review-search-wrap"
+                           for="review-search">
+
+                        <span aria-hidden="true">⌕</span>
+
+                        <input
+                            type="search"
+                            id="review-search"
+                            placeholder="Search member, trail or review..."
+                            autocomplete="off"
+                        >
+
+                    </label>
+
+
+                    <label class="review-filter-wrap"
+                           for="review-rating-filter">
+
+                        <span>Rating</span>
+
+                        <select id="review-rating-filter">
+
+                            <option value="all">All ratings</option>
+                            <option value="5">5 stars</option>
+                            <option value="4">4 stars</option>
+                            <option value="3">3 stars</option>
+                            <option value="2">2 stars</option>
+                            <option value="1">1 star</option>
+
+                        </select>
+
+                    </label>
+
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="refresh-reviews-btn">
+
+                        ↻ Refresh
+
+                    </button>
+
+                </div>
+
+
+                <div class="review-results-line">
+
+                    <span id="review-count">
+                        Loading reviews...
+                    </span>
+
+                </div>
+
+
+                <!-- REVIEW CARDS -->
+                <div
+                    id="reviews-grid"
+                    class="reviews-grid"
+                    aria-live="polite">
+
+                    <div class="trail-loading-card">
+
+                        <div class="trail-loading-icon">☆</div>
+
+                        <strong>Loading member reviews</strong>
+
+                        <p>
+                            Retrieving feedback from the database.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMPTY STATE -->
+                <div
+                    id="reviews-empty"
+                    class="trail-empty-state hidden">
+
+                    <div class="trail-empty-icon">☆</div>
+
+                    <h3>No reviews found</h3>
+
+                    <p>
+                        Try changing your search term
+                        or rating filter.
+                    </p>
+
+                </div>
+
+
+                <!-- ERROR MESSAGE -->
+                <p
+                    id="reviews-error"
+                    class="trail-error-message hidden"
+                    role="alert">
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             FOOTER
+        ====================================== -->
+
+        <footer class="footer">
+
+            <span>© 2026 Country Trust Trail</span>
+
+            <span>
+                Explore responsibly. Preserve nature.
+            </span>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- ==========================================
+     MEMBER FORM MODAL
+========================================== -->
+
+<div id="member-modal" class="modal hidden">
+
+    <div class="modal-content">
+
+
+        <div class="modal-heading">
+
+            <div>
+                <span class="eyebrow">COMMUNITY</span>
+
+                <h2 id="modal-title">
+                    Add New Member
+                </h2>
+            </div>
+
+
+            <button
+                id="close-modal"
+                class="close-button"
+                type="button">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <!-- MEMBER FORM -->
+        <form id="member-form">
+
+            <input
+                type="hidden"
+                id="edit-profile-id"
+            >
+
+
+            <label for="username">
+                Username
+            </label>
+
+            <input
+                id="username"
+                required
+                minlength="3"
+                maxlength="50"
+            >
+
+
+            <label for="display-name">
+                Display Name
+            </label>
+
+            <input
+                id="display-name"
+                required
+                maxlength="100"
+            >
+
+
+            <label for="email">
+                Email Address
+            </label>
+
+            <input
+                id="email"
+                type="email"
+                required
+            >
+
+
+            <label for="home-region">
+                Home Region
+            </label>
+
+            <input
+                id="home-region"
+                required
+                maxlength="100"
+            >
+
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    id="cancel-modal"
+                    class="secondary-button">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="primary-button">
+
+                    Save Member
+
+                </button>
+
+            </div>
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+<!-- FASTAPI JAVASCRIPT CONNECTION -->
+<script src="/static/app.js"></script>
+
+
+</body>
+</html>
