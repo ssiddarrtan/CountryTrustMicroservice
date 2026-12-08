@@ -2,48 +2,46 @@
 import os
 import pyodbc
 
-# ==========================================
-# SQL SERVER CONNECTION SETTINGS
-# ==========================================
+# Database configuration
+SERVER = os.getenv("DB_SERVER", r"(localdb)\MSSQLLocalDB")
+DATABASE = os.getenv("DB_NAME", "CountryTrustDB")
+AUTH_TYPE = os.getenv("DB_AUTH", "windows").lower()
 
-SERVER = os.getenv(
-    "DB_SERVER",
-    r"(localdb)\MSSQLLocalDB"
+DRIVER = os.getenv(
+    "DB_DRIVER",
+    "ODBC Driver 18 for SQL Server"
 )
 
-DATABASE = os.getenv(
-    "DB_NAME",
-    "CountryTrustDB"
-)
-
-# Windows Authentication
-AUTH_TYPE = "windows"
-
-
-# ==========================================
-# DATABASE CONNECTION FUNCTION
-# ==========================================
 
 def get_connection():
 
     connection_string = (
-        "DRIVER={ODBC Driver 18 for SQL Server};"
+        f"DRIVER={{{DRIVER}}};"
         f"SERVER={SERVER};"
         f"DATABASE={DATABASE};"
-        "Trusted_Connection=yes;"
         "Encrypt=yes;"
         "TrustServerCertificate=yes;"
     )
 
+    if AUTH_TYPE == "windows":
+        connection_string += "Trusted_Connection=yes;"
+    else:
+        username = os.getenv("DB_USER", "sa")
+        password = os.getenv("DB_PASSWORD")
+
+        if not password:
+            raise ValueError("DB_PASSWORD is not configured")
+
+        connection_string += (
+            f"UID={username};"
+            f"PWD={password};"
+        )
+
     return pyodbc.connect(
         connection_string,
-        timeout=10
+        timeout=30
     )
 
-
-# ==========================================
-# TEST DATABASE CONNECTION
-# ==========================================
 
 def test_connection():
 
@@ -51,7 +49,6 @@ def test_connection():
 
     try:
         connection = get_connection()
-
         cursor = connection.cursor()
 
         cursor.execute("""
@@ -68,16 +65,13 @@ def test_connection():
         print("Database:", result.DatabaseName)
         print("Server:", result.ServerName)
 
-        # Check CW2 schema
         cursor.execute("""
             SELECT COUNT(*)
             FROM sys.schemas
             WHERE name = 'CW2'
         """)
 
-        schema_exists = cursor.fetchone()[0]
-
-        if schema_exists:
+        if cursor.fetchone()[0]:
             print("CW2 Schema: FOUND")
         else:
             print("CW2 Schema: NOT FOUND")
@@ -92,10 +86,6 @@ def test_connection():
         if connection:
             connection.close()
 
-
-# ==========================================
-# RUN CONNECTION TEST
-# ==========================================
 
 if __name__ == "__main__":
     test_connection()
